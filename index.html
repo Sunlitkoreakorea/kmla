@@ -75,6 +75,24 @@
   }
   h1 span{ color:var(--ink-3); font-weight:500; }
 
+  .data{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin:0 0 28px;
+    padding:14px 16px;
+    border:1px solid var(--ink);
+    border-radius:6px;
+    transition:background-color .15s ease;
+  }
+  .data:hover{ background:var(--shade); }
+  .data:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .data .name{ font-size:16px; }
+  .data .desc{ margin-top:1px; font-size:13px; }
+  .data .main{ flex:1; min-width:0; }
+  .data .st{ flex:none; font-size:13px; color:var(--ink-2); white-space:nowrap; }
+  .data .st b{ color:var(--ink); font-weight:600; }
+
   ol{
     list-style:none;
     margin:0;
@@ -166,6 +184,10 @@
   </header>
 
   <main>
+    <a class="data" id="data" href="../kmla-data/">
+      <span class="main"><span class="name">KMLA 자료함</span><span class="desc">학생 정보와 학교 파일을 한 번에 올려 두기</span></span>
+      <span class="st" id="dataSt">›</span>
+    </a>
     <ol id="list"></ol>
   </main>
 
@@ -178,7 +200,6 @@
 <script>
   const BASE = 'https://sunlitkoreakorea.github.io/';
   const TOOLS = [
-    { slug:'kmla-data',        name:'자료함',          desc:'학생 정보와 학교 파일을 한 번에 올려 두기' },
     { slug:'kmla-rules',       name:'규정 정리',       desc:'분야별 규정과 2027 개정안' },
     { slug:'kmla-timetable',   name:'시간표 생성기',   desc:'수강 이력으로 시간표, 엑셀, 배경화면' },
     { slug:'grad-credits',     name:'졸업 학점',       desc:'수강신청현황으로 이수 학점 계산' },
@@ -205,8 +226,7 @@
     let who = '';
     try { who = (JSON.parse(localStorage.getItem('kmla-profile/v1')) || {}).name || ''; } catch (e) {}
     const n = ['grad-credits/v1', 'kmla-syllabus/v1', 'kmla-files/timetable', 'kmla-files/sugang'].filter(has).length;
-    const d = document.querySelector('a[href$="/kmla-data/"] .desc');
-    if (d && (who || n)) d.textContent = `${who ? who + ', ' : ''}파일 ${n}/4 올려 둠`;
+    if (who || n) document.getElementById('dataSt').innerHTML = `${who ? `<b>${who.replace(/[&<>"]/g, '')}</b> ` : ''}파일 ${n}/4 ›`;
   })();
 
   // 숫자 키로 바로 열기
