@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KMLA 도구함</title>
-<meta name="description" content="민족사관고등학교 재학생용 도구함: 규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점 계산, 정기고사 시험표, 원점수 계산기">
+<meta name="description" content="민족사관고등학교 재학생용 도구함: 규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점 계산, 정기고사 시험표, 원점수 계산기, 자료함">
 <meta property="og:title" content="KMLA 도구함">
 <meta property="og:description" content="규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점, 정기고사 시험표, 원점수 계산기">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -74,6 +74,24 @@
     letter-spacing:-.035em;
   }
   h1 span{ color:var(--ink-3); font-weight:500; }
+
+  .data{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin:0 0 28px;
+    padding:14px 16px;
+    border:1px solid var(--ink);
+    border-radius:6px;
+    transition:background-color .15s ease;
+  }
+  .data:hover{ background:var(--shade); }
+  .data:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .data .name{ font-size:16px; }
+  .data .desc{ margin-top:1px; font-size:13px; }
+  .data .main{ flex:1; min-width:0; }
+  .data .st{ flex:none; font-size:13px; color:var(--ink-2); white-space:nowrap; }
+  .data .st b{ color:var(--ink); font-weight:600; }
 
   ol{
     list-style:none;
@@ -166,6 +184,10 @@
   </header>
 
   <main>
+    <a class="data" id="data" href="../kmla-data/">
+      <span class="main"><span class="name">KMLA 자료함</span><span class="desc">학생 정보와 학교 파일을 한 번에 올려 두기</span></span>
+      <span class="st" id="dataSt">›</span>
+    </a>
     <ol id="list"></ol>
   </main>
 
@@ -197,6 +219,15 @@
         <span class="shot"><img src="shots/${t.slug}.webp?v=${SHOT_V}" width="480" height="300" alt="" decoding="async"></span>
       </a>
     </li>`).join('');
+
+  // 자료함에 올려 둔 것 (같은 주소 아래라 localStorage를 같이 씀)
+  (() => {
+    const has = k => { try { return !!localStorage.getItem(k); } catch (e) { return false; } };
+    let who = '';
+    try { who = (JSON.parse(localStorage.getItem('kmla-profile/v1')) || {}).name || ''; } catch (e) {}
+    const n = ['grad-credits/v1', 'kmla-syllabus/v1', 'kmla-files/timetable', 'kmla-files/sugang'].filter(has).length;
+    if (who || n) document.getElementById('dataSt').innerHTML = `${who ? `<b>${who.replace(/[&<>"]/g, '')}</b> ` : ''}파일 ${n}/4 ›`;
+  })();
 
   // 숫자 키로 바로 열기
   document.addEventListener('keydown', e => {
