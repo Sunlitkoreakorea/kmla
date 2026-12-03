@@ -24,7 +24,7 @@ SITE = 'https://sunlitkoreakorea.github.io/'
 VIEW = (1280, 800)
 SIZE = (480, 300)
 # 처음 화면이 비어 있는 도구는 예시를 띄우는 주소로 찍는다
-QUERY = {'exam-timetable': '?preview'}
+QUERY = {'exam-timetable': '?preview', 'final-score-calc': '?preview'}
 
 
 def chrome():
