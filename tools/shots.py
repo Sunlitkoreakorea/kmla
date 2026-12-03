@@ -23,6 +23,8 @@ OUT = ROOT / 'shots'
 SITE = 'https://sunlitkoreakorea.github.io/'
 VIEW = (1280, 800)
 SIZE = (480, 300)
+# 처음 화면이 비어 있는 도구는 예시를 띄우는 주소로 찍는다
+QUERY = {'final-exam-2026-2': '?preview'}
 
 
 def chrome():
@@ -40,7 +42,7 @@ def shoot(slug):
             chrome(), '--headless', '--hide-scrollbars', '--force-device-scale-factor=1',
             '--user-data-dir=' + os.path.join(tmp, 'p'), '--no-first-run', '--mute-audio',
             '--window-size=%d,%d' % VIEW, '--virtual-time-budget=12000',
-            '--screenshot=' + png, SITE + slug + '/',
+            '--screenshot=' + png, SITE + slug + '/' + QUERY.get(slug, ''),
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
         img = Image.open(png).convert('RGB')
     return img.resize(SIZE, Image.LANCZOS)
