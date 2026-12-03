@@ -10,6 +10,6 @@
 | 시간표 생성기 | https://sunlitkoreakorea.github.io/kmla-timetable/ |
 | 예비수강신청 | https://sunlitkoreakorea.github.io/sugang-2027-1/ |
 | 졸업 학점 | https://sunlitkoreakorea.github.io/grad-credits/ |
-| 기말고사 시간표 | https://sunlitkoreakorea.github.io/final-exam-2026-2/ |
+| 기말고사 시간표 | https://sunlitkoreakorea.github.io/exam-timetable/ |
 
 도구를 바꾸려면 `index.html` 아래쪽 `TOOLS` 배열을 고치고, 미리보기 그림은 `python -I tools/shots.py`로 다시 찍은 뒤 `SHOT_V`를 올립니다.
