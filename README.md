@@ -12,7 +12,7 @@
 | 예비수강신청 | https://sunlitkoreakorea.github.io/sugang-2027-1/ |
 | 원점수 계산기 | https://sunlitkoreakorea.github.io/final-score-calc/ |
 | 정기고사 시험표 | https://sunlitkoreakorea.github.io/exam-timetable/ |
-| SAT Bluebook | https://sunlitkoreakorea.github.io/sat-bluebook/ |
+| SAT 문제은행 | https://sunlitkoreakorea.github.io/sat-bluebook/ |
 
 맨 위의 **KMLA 자료함**(https://sunlitkoreakorea.github.io/kmla-data/)에 학생 정보와 학교 파일을 한 번 올려 두면 위 도구들이 같이 씁니다.
 
