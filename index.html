@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KMLA 도구함</title>
-<meta name="description" content="민족사관고등학교 재학생용 도구함: 규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점 계산, 정기고사 시험표, 원점수 계산기, 자료함">
+<meta name="description" content="민족사관고등학교 재학생용 도구함: 규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점 계산, 정기고사 시험표, 원점수 계산기, SAT Bluebook, 자료함">
 <meta property="og:title" content="KMLA 도구함">
 <meta property="og:description" content="규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점, 정기고사 시험표, 원점수 계산기">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -206,10 +206,11 @@
     { slug:'sugang-2027-1',    name:'예비수강신청',    desc:'2027-1 블록별 과목 고르기' },
     { slug:'final-score-calc', name:'원점수 계산기',   desc:'목표 원점수에 필요한 기말 점수' },
     { slug:'exam-timetable',   name:'정기고사 시험표', desc:'내 과목 시험 날짜, 교시, 고사장' },
+    { slug:'sat-bluebook',     name:'SAT Bluebook',    desc:'공식 문제로 SAT 영어 연습, 오답노트' },
   ];
 
   // 미리보기 그림은 tools/shots.py로 다시 찍음. 바꾸면 SHOT_V를 올릴 것
-  const SHOT_V = 6;
+  const SHOT_V = 7;
 
   document.getElementById('list').innerHTML = TOOLS.map((t, i) => `
     <li>
