@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KMLA 도구함</title>
-<meta name="description" content="민족사관고등학교 재학생용 도구함: 규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점 계산, 정기고사 시험표, 원점수 계산기, SAT 문제은행, 자료함">
+<meta name="description" content="민족사관고등학교 재학생용 도구함: 시간표 생성기, 정기고사 시험표, 원점수 계산기, GPA 계산기, 졸업 학점, 예비수강신청, 대학 지원, SAT 문제은행, 규정 정리">
 <meta property="og:title" content="KMLA 도구함">
-<meta property="og:description" content="규정 정리, 시간표 생성기, 예비수강신청, 졸업 학점, 정기고사 시험표, 원점수 계산기">
+<meta property="og:description" content="시간표 생성기, 정기고사 시험표, 원점수 계산기, GPA 계산기, 졸업 학점, 예비수강신청, 대학 지원">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M10 8v16M10 16l9-8M13 13.5L21 24' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -203,16 +203,18 @@
 
 <script>
   const BASE = 'https://sunlitkoreakorea.github.io/';
+  // 순서(12/10): 비슷한 것끼리 세 개씩 한 줄, 자주 쓰는 것부터
+  //   이번 학기(시간표, 시험표, 원점수) / 성적과 수강 계획(GPA, 졸업 학점, 예비수강신청) / 입시와 규정(대학 지원, SAT, 규정)
   const TOOLS = [
-    { slug:'kmla-rules',       name:'규정 정리',       desc:'분야별 규정과 2027 개정안' },
     { slug:'kmla-timetable',   name:'시간표 생성기',   desc:'수강 이력으로 시간표, 엑셀, 배경화면' },
+    { slug:'exam-timetable',   name:'정기고사 시험표', desc:'내 과목 시험 날짜, 교시, 고사장' },
+    { slug:'final-score-calc', name:'원점수 계산기',   desc:'목표 원점수에 필요한 기말 점수' },
+    { slug:'gpa-calc',         name:'GPA 계산기',     desc:'과목마다 A~E만 고르면 단위 반영 GPA' },
     { slug:'grad-credits',     name:'졸업 학점',       desc:'수강신청현황으로 이수 학점 계산' },
     { slug:'sugang-2027-1',    name:'예비수강신청',    desc:'2027-1 블록별 과목 고르기' },
-    { slug:'final-score-calc', name:'원점수 계산기',   desc:'목표 원점수에 필요한 기말 점수' },
-    { slug:'exam-timetable',   name:'정기고사 시험표', desc:'내 과목 시험 날짜, 교시, 고사장' },
-    { slug:'sat-bluebook',     name:'SAT 문제은행',    desc:'Bluebook 공식 문제 은행 뷰어입니다. 쓰기 더럽게 복잡해서 쉽게 만들었어요.' },
     { slug:'early-round',      name:'대학 지원',       desc:'해외대 찾기, 목록, 마감, 지원서' },
-    { slug:'gpa-calc',         name:'GPA 계산기',     desc:'과목마다 A~E만 고르면 단위 반영 GPA' },
+    { slug:'sat-bluebook',     name:'SAT 문제은행',    desc:'Bluebook 공식 문제 은행 뷰어입니다. 쓰기 더럽게 복잡해서 쉽게 만들었어요.' },
+    { slug:'kmla-rules',       name:'규정 정리',       desc:'분야별 규정과 2027 개정안' },
   ];
 
   // 미리보기 그림은 tools/shots.py로 다시 찍음. 바꾸면 SHOT_V를 올릴 것
@@ -232,8 +234,9 @@
     const has = k => { try { return !!localStorage.getItem(k); } catch (e) { return false; } };
     let who = '';
     try { who = (JSON.parse(localStorage.getItem('kmla-profile/v1')) || {}).name || ''; } catch (e) {}
-    const n = ['grad-credits/v1', 'kmla-syllabus/v1'].filter(has).length; // 학교 시간표, 예비수강신청 목록은 사이트에 들어 있어 선택
-    if (who || n) document.getElementById('dataSt').innerHTML = `${who ? `<b>${who.replace(/[&<>"]/g, '')}</b> ` : ''}파일 ${n}/2 ›`;
+    // 꼭 올릴 파일은 수강신청 현황 하나 (강의계획서, 학교 시간표, 예비수강신청 목록은 선택)
+    const g = has('grad-credits/v1');
+    if (who || g) document.getElementById('dataSt').innerHTML = `${who ? `<b>${who.replace(/[&<>"]/g, '')}</b> ` : ''}${g ? '수강신청 현황 올림' : '수강신청 현황 안 올림'} ›`;
   })();
 
   // 숫자 키로 바로 열기
