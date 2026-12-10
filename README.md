@@ -18,4 +18,4 @@
 
 맨 위의 **KMLA 자료함**(https://sunlitkoreakorea.github.io/kmla-data/)에 학생 정보와 학교 파일을 한 번 올려 두면 위 도구들이 같이 씁니다.
 
-도구를 바꾸려면 `index.html` 아래쪽 `TOOLS` 배열을 고치고, 미리보기 그림은 `python -I tools/shots.py`로 다시 찍은 뒤 `SHOT_V`를 올립니다.
+도구는 미리보기 그림 격자(넓은 화면 3칸, 820px 아래 2칸)로 보입니다. 도구를 바꾸려면 `index.html` 아래쪽 `TOOLS` 배열을 고치고, 미리보기 그림은 `python -I tools/shots.py`로 다시 찍은 뒤 `SHOT_V`를 올립니다.
